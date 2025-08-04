@@ -1,0 +1,8 @@
+# Processing from Simulation to charge calibrated TimepixAnalysis h5 File.
+raw_data_manipulation -p Run_X --runType xray --out gridpix_runX_sim.h5
+reconstruction -i gridpix_runX_sim.h5 --out gridpix_runX_sim_reco.h5
+reconstruction --only_charge -i gridpix_runX_sim_reco.h5 --out gridpix_runX_sim_reco.h5
+
+#Plotting.
+plotData --h5file gridpix_xray_sim_reco.h5 --runType=rtCalibration --eventDisplay
+plotData --h5file gridpix_xray_sim_reco.h5 --runType=rtCalibration --ingrid --occupancy --totPerPixel

@@ -1,0 +1,18 @@
++JobShell = "/bin/bash"
+
+Executable  = /afs/desy.de/user/h/heucheld/workspace/iaxo/gridpix_xray_simulation/run_simulation_htcondor/run_simulation.sh
+Log         = /afs/desy.de/user/h/heucheld/workspace/iaxo/gridpix_xray_simulation/run_simulation_htcondor/log/log_$(Cluster)_$(Process).txt
+Output      = /afs/desy.de/user/h/heucheld/workspace/iaxo/gridpix_xray_simulation/run_simulation_htcondor/out/out_$(Cluster)_$(Process).txt
+Error       = /afs/desy.de/user/h/heucheld/workspace/iaxo/gridpix_xray_simulation/run_simulation_htcondor/err/error_$(Cluster)_$(Process).txt
+
+Universe    = vanilla
+Transfer_Executable = true
++RequestRuntime = 86400
+RequestMemory = 1024 * 2
+RequestDisk = 2048 * 20
+#RequestCPU = 1
+
+should_transfer_files = IF_NEEDED
+notification = Always
+notify_user = daniel.heuchel@desy.de
+Queue 1
